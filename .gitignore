@@ -1,0 +1,8 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+backend/server/.env
+backend/server/__pycache__/

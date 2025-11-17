@@ -1,0 +1,46 @@
+# FROM python:3.11-slim
+
+# ENV PYTHONPATH=/app/backend \
+#     PORT=8000 \
+#     # CRITICAL: Setting environment variable to skip CUDA detection for some packages
+#     TRANSFORMERS_NO_CUDA=1
+
+# WORKDIR /app
+
+# COPY requirements.txt /tmp/requirements.txt
+
+# RUN python -m pip install --upgrade pip && \
+#     # STEP 1: CRITICAL FIX - Install PyTorch and safetensors using the dedicated 
+#     # CPU index URL. This ensures absolutely no nvidia-cu* files are downloaded.
+#     pip install "torch>=2.0.0,!=2.2.0" "safetensors>=0.4.0" --index-url https://download.pytorch.org/whl/cpu && \
+#     \
+#     # STEP 2: Install the rest of your pruned requirements list.\
+#     pip install -r /tmp/requirements.txt
+
+# COPY ./backend /app/backend
+
+# WORKDIR /app
+
+# EXPOSE 8000
+
+# CMD ["python3","-m", "backend.server.server"]
+
+FROM python:3.11-slim
+
+ENV PYTHONPATH=/app/backend \
+    PORT=8000
+
+WORKDIR /app
+
+COPY requirements.txt /tmp/requirements.txt
+
+RUN python -m pip install --upgrade pip && \
+    pip install -r /tmp/requirements.txt
+
+COPY ./backend /app/backend
+
+WORKDIR /app
+
+EXPOSE 8000
+
+CMD ["python3","-m", "backend.server.server"]
